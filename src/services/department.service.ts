@@ -84,7 +84,7 @@ export const updateDepartment = (
     });
 };
 export const deleteDepartment = (departmentId: any) => {
-    return apiRequest(`/api/students/${departmentId}`, {
+    return apiRequest(`/api/departments/${departmentId}`, {
         method: "DELETE"
     });
 };

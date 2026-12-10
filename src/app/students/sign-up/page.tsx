@@ -42,14 +42,6 @@ function Signup() {
 
     setError('');
 
-    const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
-    
-
-    if (!backendUrl) {
-        setError('BACKEND_URL is not configured');
-    }
- 
-
     try {
 
         const studentdata = await createStudent(formData);

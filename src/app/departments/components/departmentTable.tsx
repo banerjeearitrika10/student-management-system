@@ -10,16 +10,16 @@ import DepartmentActions from './departmentAction';
 
 
 interface Props {
-    initialStudents: DepartmentType[];
+    initialDepartments: DepartmentType[];
     initialPagination: Pagination;
 }
 
-export default function StudentTable({
-    initialStudents,
+export default function DepartmentTable({
+    initialDepartments,
     initialPagination
 }: Props) {
 
-    const [department, setDepartment] = useState<DepartmentType[]>(initialStudents);
+    const [department, setDepartment] = useState<DepartmentType[]>(initialDepartments);
     // const [searchQuery, setSearchQuery] = useState('');
     // const [debouncedSearch, setDebouncedSearch] = useState('');
     const [page, setPage] = useState(0);
@@ -85,6 +85,11 @@ export default function StudentTable({
 
     }, [ page]);
 
+    const handleDepartmentDelete = (id: number) => {
+        setDepartment(prev =>
+            prev.filter(department => department.department_id !== id)
+        );
+    };
     return (
         <div>
 
@@ -145,7 +150,7 @@ export default function StudentTable({
                                     <div className="flex items-center justify-center gap-3">
 
                                         <Link
-                                            href={`/students/${dept.department_id}`}
+                                            href={`/departments/${dept.department_id}`}
                                             className="text-blue-600 hover:underline"
                                         >
                                             View
@@ -160,7 +165,7 @@ export default function StudentTable({
 
                                         {
                                             dept.department_id != undefined && (
-                                                <DepartmentActions departmentId={dept.department_id} />
+                                                <DepartmentActions departmentId={dept.department_id} onDelete={handleDepartmentDelete}/>
                                             )
                                         }
 

@@ -1,14 +1,16 @@
 
 'use client';
 
+import { deleteStudent } from '@/src/services/student.service';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 type Props = {
   studentId: number;
+  onDeleteStudents: (id: number) => void;
 };
 
-export default function StudentActions({ studentId }: Props) {
+export default function StudentActions({ studentId ,onDeleteStudents}: Props) {
   const router = useRouter();
   const [deleting, setDeleting] = useState(false);
 
@@ -23,25 +25,10 @@ export default function StudentActions({ studentId }: Props) {
     try {
       setDeleting(true);
 
-      const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
-
-      if (!backendUrl) {
-        throw new Error('BACKEND_URL is not configured');
-      }
-
-      const response = await fetch(
-        `${backendUrl}/api/students/${studentId}`,
-        { method: 'DELETE' }
-      );
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(result.message || 'Failed to delete student');
-      }
+      const result = await deleteStudent(studentId);
 
       alert('Student deleted successfully');
-
+      onDeleteStudents(studentId);
       router.refresh();
 
     } catch (error) {

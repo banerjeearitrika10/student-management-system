@@ -106,7 +106,11 @@ export default function StudentTable({
         return () => controller.abort();
 
     }, [backendUrl, debouncedSearch, page]);
-
+    const handleDeleteStudent = (deletedStudentId: number) => {
+        setStudents((prevStudents) =>
+            prevStudents.filter((student) => student.stu_id !== deletedStudentId)
+        );
+    }
     return (
         <div>
 
@@ -196,7 +200,7 @@ export default function StudentTable({
 
                                         {
                                             student.stu_id != undefined && (
-                                                <StudentActions studentId={student.stu_id} />
+                                                <StudentActions studentId={student.stu_id} onDeleteStudents={handleDeleteStudent}/>
                                             )
                                         }
 
