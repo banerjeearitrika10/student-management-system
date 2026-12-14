@@ -78,7 +78,7 @@ export default function DepartmentForm() {
    
                        <div>
                            <label className="block mb-2 font-medium">
-                               First Name
+                               Department Name
                            </label>
    
                            <input
@@ -98,7 +98,7 @@ export default function DepartmentForm() {
    
                        <div>
                            <label className="block mb-2 font-medium">
-                               Last Name
+                               Hod Name
                            </label>
    
                            <input

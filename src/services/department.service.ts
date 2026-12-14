@@ -1,20 +1,6 @@
+import { ApiResponse } from "../model/response.model";
+
 const API_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
-
-interface Pagination {
-    currentPage: number;
-    limit: number;
-    totalRecords: number;
-    totalPages: number;
-    hasNextPage: boolean;
-    hasPreviousPage: boolean;
-}
-
-interface DepartmentApiResponse {
-    success: boolean;
-    message: string;
-    data: any;
-    pagination: Pagination;
-}
 
 const getApiUrl = () => {
     if (!API_URL) {
@@ -27,7 +13,7 @@ const getApiUrl = () => {
 const apiRequest = async (
     endpoint: string,
     options: RequestInit = {}
-): Promise<DepartmentApiResponse> => {
+): Promise<ApiResponse> => {
 
     const response = await fetch(`${getApiUrl()}${endpoint}`, {
         ...options,
