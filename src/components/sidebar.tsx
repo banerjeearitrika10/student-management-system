@@ -18,6 +18,11 @@ const menuItems = [
     name: "Course List",
     path: "/courses",
     icon: "📚",
+  },
+  {
+    name: "Enrollment List",
+    path: "/enrollments",
+    icon: "📝",
   }
 ];
 
